@@ -1,0 +1,6 @@
+{
+  "name": "서재 아카이브 — 5장의 종이 포트폴리오",
+  "description": "책상 위에 펼쳐진 5장의 빈티지 종이 자료를 클릭해 사진과 설명을 살펴보고 직접 편집할 수 있는 인터랙티브 아카이브 포트폴리오",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

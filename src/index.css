@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-kr: "Gowun Batang", "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", "Gowun Batang", Georgia, serif;
+  --font-mono-index: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-desk: #1b120b;
+  --color-desk-deep: #120b06;
+  --color-walnut: #2a1b11;
+  --color-brass: #b88b47;
+  --color-brass-light: #d7b26d;
+  --color-parchment: #f1e6cf;
+  --color-parchment-aged: #e5d5b6;
+  --color-ink: #241a12;
+  --color-ink-muted: #5c4938;
+  --color-sienna: #7c3823;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-serif-kr);
+    background-color: #1b120b;
+    color: #f4ead7;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d7b26d;
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile archival paper surface grain & aged border */
+.paper-grain-base {
+  position: relative;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 249, 235, 0.55), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(164, 128, 78, 0.24), transparent 60%),
+    linear-gradient(155deg, rgba(255, 250, 238, 0.35) 0%, rgba(182, 145, 92, 0.14) 100%);
+}
+
+.paper-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.48'/%3E%3C/svg%3E");
+}
+
+.paper-fold-horizontal::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(72, 49, 26, 0.14) 15%,
+    rgba(255, 248, 231, 0.32) 50%,
+    rgba(72, 49, 26, 0.14) 85%,
+    transparent 100%
+  );
+  box-shadow: 0 1px 6px rgba(64, 42, 20, 0.12);
+}
+
+.paper-fold-vertical::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(72, 49, 26, 0.13) 20%,
+    rgba(255, 248, 231, 0.3) 50%,
+    rgba(72, 49, 26, 0.13) 80%,
+    transparent 100%
+  );
+  box-shadow: 1px 0 6px rgba(64, 42, 20, 0.1);
+}
+
+.desk-lamp-vignette {
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 44%, rgba(235, 179, 98, 0.16) 0%, rgba(120, 72, 32, 0.08) 42%, rgba(16, 10, 6, 0.78) 100%),
+    linear-gradient(180deg, rgba(20, 12, 7, 0.72) 0%, rgba(24, 15, 9, 0.56) 40%, rgba(14, 9, 5, 0.82) 100%);
+}
+
+.paper-shadow-rest {
+  box-shadow:
+    0 1px 0 rgba(255, 247, 228, 0.45) inset,
+    0 0 0 1px rgba(96, 69, 40, 0.28),
+    0 10px 24px -6px rgba(9, 5, 2, 0.58),
+    0 22px 46px -14px rgba(0, 0, 0, 0.62);
+}
+
+.paper-shadow-lift {
+  box-shadow:
+    0 1px 0 rgba(255, 249, 235, 0.6) inset,
+    0 0 0 1px rgba(138, 98, 48, 0.45),
+    0 20px 38px -8px rgba(8, 4, 1, 0.66),
+    0 34px 70px -16px rgba(0, 0, 0, 0.72);
+}
+
+/* Modal paper reveal animation using compositor-only transform/opacity */
+@keyframes folioOpen {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-folio-open {
+  animation: folioOpen 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdrop 180ms ease-out forwards;
+}
+
+/* Tactile letter drifting down gently from above onto the desk */
+@keyframes letterDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18px, -110vh, 0) rotate(-14deg) scale(0.92);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(26px, -46vh, 0) rotate(9deg) scale(0.95);
+  }
+  45% {
+    transform: translate3d(-22px, -18vh, 0) rotate(-7deg) scale(0.98);
+  }
+  68% {
+    transform: translate3d(14px, 12px, 0) rotate(4deg) scale(1);
+  }
+  84% {
+    transform: translate3d(-6px, -4px, 0) rotate(-2.5deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-1.5deg) scale(1);
+  }
+}
+
+.animate-letter-drop {
+  animation: letterDrop 1550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-folio-open,
+  .animate-modal-backdrop,
+  .animate-letter-drop {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle vintage scrollbar for detail modal */
+.archive-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.archive-scroll::-webkit-scrollbar-track {
+  background: rgba(68, 48, 28, 0.08);
+}
+
+.archive-scroll::-webkit-scrollbar-thumb {
+  background: rgba(108, 78, 44, 0.38);
+  border-radius: 3px;
+}
+
+.archive-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(108, 78, 44, 0.6);
+}
